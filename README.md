@@ -72,3 +72,7 @@ For security research, interoperability, and recovering your own software. Use i
 
 - The original C++ `dumbassembly` by arc_, whose write-up of the older protection was the starting point. This is a new implementation and contains none of its code.
 - [dnlib](https://github.com/0xd4d/dnlib) (MIT), used to read and write assemblies.
+
+## License
+
+[MIT](LICENSE)
