@@ -46,6 +46,12 @@ class Stripper(ModuleDefMD module, string outDir)
         RemoveStartupHooks();
         RemoveReportingCalls();
         CleanFlow();
+        // The module constructor only existed for the startup hooks, unless the program put something else in it.
+        if (module.GlobalType.FindStaticConstructor() is { Body.Instructions: [{ OpCode.Code: Code.Ret }] } cctor)
+        {
+            module.GlobalType.Methods.Remove(cctor);
+            methods.Remove(cctor);
+        }
         RemoveJunk();
         new Renamer(module).Run(Path.Combine(outDir, "rename-map.txt"));
         foreach (var m in methods) { m.Body.OptimizeBranches(); m.Body.KeepOldMaxStack = false; }

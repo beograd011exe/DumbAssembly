@@ -39,7 +39,7 @@ The exit code is 0 on success and 1 if there were problems, which are printed.
 
 - **Original names are gone.** SmartAssembly deletes them. Names such as `Dispose`, `get_Title` or `SaveButton_Click` are recovered from overrides, properties and event handlers. Everything else gets a generic name like `Class94`.
 - **SmartAssembly reporting stops working.** Calls to its `ReportException` and `ReportUsage` become no-ops, and unhandled crashes show the standard .NET dialog.
-- **Strong name signatures are dropped.** Re-sign the output if something depends on it.
+- **Signatures are dropped.** Any change invalidates strong name and Authenticode signatures, so the output is unsigned and Windows or antivirus software may warn about it.
 - **Names used through reflection** as strings may break after renaming.
 
 ## Tested with
